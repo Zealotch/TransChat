@@ -44,7 +44,8 @@ const FIREFOX_BACKGROUND_SCRIPTS = [
 
 const GECKO_SETTINGS = {
   id: 'transchat@zealotch.dev',
-  strict_min_version: '121.0'
+  strict_min_version: '121.0',
+      data_collection_permissions: { required: ['websiteContent'] }
 };
 
 function parseTargetArg(argv) {
