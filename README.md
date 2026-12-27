@@ -61,27 +61,27 @@ Built to stay fast, native, and private — **zero dependencies, zero tracking, 
   </tr>
 </table>
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <img src="docs/screenshots/Feed_Preview.png" width="420" alt="Home and Sidebar Feed Translation" />
-      <br />
-      <sub><strong>Feed Title Translation</strong> — Bilingual or replace badges with 1-click ✦ AI upgrade.</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <img src="docs/screenshots/Deskripsi_VIdeo.png" width="420" alt="On-Demand Video Description Translation" />
-      <br />
-      <sub><strong>On-Demand Description Translation</strong> — Auto-expand &amp; compact icon-only toolbar.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" colspan="2">
-      <img src="docs/screenshots/Comment_Preview.png" width="640" alt="Watch Page Comments Translation" />
-      <br />
-      <sub><strong>Watch Page Comments</strong> — Native inline translation and revamped Reply Language Picker.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/Feed_Preview.png" width="100%" alt="Home and Sidebar Feed Translation" />
+  <br />
+  <sub><strong>Feed Title Translation</strong> — Native-feeling bilingual or replace badges across Home, Sidebar, and Search with 1-click ✦ AI upgrade.</sub>
+</p>
+
+<br />
+
+<p align="center">
+  <img src="docs/screenshots/Deskripsi_VIdeo.png" width="100%" alt="On-Demand Video Description Translation" />
+  <br />
+  <sub><strong>On-Demand Description Translation</strong> — Auto-expands and translates full video descriptions with a compact icon-only toolbar.</sub>
+</p>
+
+<br />
+
+<p align="center">
+  <img src="docs/screenshots/Comment_Preview.png" width="100%" alt="Watch Page Comments Translation" />
+  <br />
+  <sub><strong>Watch Page Comments</strong> — Native inline translation and revamped Reply Language Picker matching YouTube's dark/light theme.</sub>
+</p>
 
 ## How to Install
 
