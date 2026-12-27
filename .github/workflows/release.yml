@@ -26,14 +26,16 @@ jobs:
       - name: Run unit tests & integrity checks
         run: node --test
 
-      - name: Package Edge & Firefox zip archives
+      - name: Package Chrome/Chromium, Edge & Firefox zip archives
         run: |
-          (cd dist/edge && zip -r "../../TransChat-${GITHUB_REF_NAME}-edge.zip" .)
+          (cd dist/edge && zip -r "../../TransChat-${GITHUB_REF_NAME}-chrome.zip" .)
+          cp "TransChat-${GITHUB_REF_NAME}-chrome.zip" "TransChat-${GITHUB_REF_NAME}-edge.zip"
           (cd dist/firefox && zip -r "../../TransChat-${GITHUB_REF_NAME}-firefox.zip" .)
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            TransChat-${{ github.ref_name }}-chrome.zip
             TransChat-${{ github.ref_name }}-edge.zip
             TransChat-${{ github.ref_name }}-firefox.zip

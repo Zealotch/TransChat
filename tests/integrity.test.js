@@ -85,7 +85,7 @@ test('manifest.json and dual-manifest build produce clean v2.0.0 Edge and Firefo
   assert.ok(ffManifest.browser_specific_settings?.gecko?.id);
 
   for (const dir of [edgeDir, firefoxDir]) {
-    for (const forbidden of ['tests', '.github', 'README.md']) {
+    for (const forbidden of ['tests', '.github', 'README.md', 'docs', 'scripts']) {
       assert.equal(fs.existsSync(path.join(dir, forbidden)), false, `${path.basename(dir)} must not include ${forbidden}`);
     }
   }

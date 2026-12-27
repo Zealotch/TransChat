@@ -20,6 +20,10 @@ Built to stay fast, native, and private — **zero dependencies, zero tracking, 
 
 <br />
 
+<p align="center">
+  <img src="docs/Store_Preview/github_banner_1280x640.png" width="100%" alt="TransChat v2.0.0 — All-in-One YouTube Translator and OCR" />
+</p>
+
 ## Features
 
 - **YouTube Live Chat Overhaul:** Real-time Bilingual & Compact modes, adaptive SuperChat & Membership contrast, split SuperChats & Members drawer, Stream Pins, Quick Macros, and an instant Reply Language Picker.
@@ -43,45 +47,30 @@ Built to stay fast, native, and private — **zero dependencies, zero tracking, 
 
 <table align="center">
   <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/screenshots/Extensions_Overview.png" width="260" alt="TransChat Popup UI and Controls" />
+    <td align="center" valign="top" width="50%">
+      <img src="docs/Store_Preview/01_hero_livechat.png" width="100%" alt="Real-Time YouTube Live Chat Translator" />
       <br />
-      <sub><strong>Popup UI &amp; Controls</strong><br />Clean tabbed interface with global accent sync.</sub>
+      <sub><strong>Live Chat Translator</strong> — Bilingual mode, SuperChats/Members split, Stream Pins &amp; Quick Macros.</sub>
     </td>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/screenshots/LiveChat_Preview.png" width="260" alt="YouTube Live Chat Translation and Overlays" />
+    <td align="center" valign="top" width="50%">
+      <img src="docs/Store_Preview/02_feed_watch.png" width="100%" alt="Translate YouTube Feeds and Video Descriptions" />
       <br />
-      <sub><strong>YouTube Live Chat</strong><br />Adaptive SuperChat contrast, Stream Pins &amp; Reply Picker.</sub>
+      <sub><strong>Feeds &amp; Video Descriptions</strong> — Auto Home/Sidebar title translation &amp; standalone icon-only Description toolbar.</sub>
     </td>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/screenshots/Short_Comment.png" width="260" alt="YouTube Shorts Comments Parity" />
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/Store_Preview/03_comments_shorts.png" width="100%" alt="Native Comments and Shorts Parity" />
       <br />
-      <sub><strong>YouTube Shorts Comments</strong><br />Native header controls, Auto/Manual toggle &amp; lazy replies.</sub>
+      <sub><strong>Comments &amp; Shorts Parity</strong> — Native monochrome header controls, Auto/Manual toggle &amp; lazy replies.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/Store_Preview/04_popup_control.png" width="100%" alt="Full Control, 5 Languages and Custom Accent" />
+      <br />
+      <sub><strong>Popup Controls &amp; Privacy</strong> — Smart Glossary packs, 5 UI languages, custom accent &amp; 100% local privacy.</sub>
     </td>
   </tr>
 </table>
-
-<p align="center">
-  <img src="docs/screenshots/Feed_Preview.png" width="100%" alt="Home and Sidebar Feed Translation" />
-  <br />
-  <sub><strong>Feed Title Translation</strong> — Native-feeling bilingual or replace badges across Home, Sidebar, and Search with 1-click ✦ AI upgrade.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Deskripsi_VIdeo.png" width="100%" alt="On-Demand Video Description Translation" />
-  <br />
-  <sub><strong>On-Demand Description Translation</strong> — Auto-expands and translates full video descriptions with a compact icon-only toolbar.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Comment_Preview.png" width="100%" alt="Watch Page Comments Translation" />
-  <br />
-  <sub><strong>Watch Page Comments</strong> — Native inline translation and revamped Reply Language Picker matching YouTube's dark/light theme.</sub>
-</p>
 
 ## How to Install
 
@@ -107,14 +96,17 @@ Built to stay fast, native, and private — **zero dependencies, zero tracking, 
   </tr>
 </table>
 
+> [!TIP]
+> **`TransChat-v2.0.0-chrome.zip`** (and the identical **`TransChat-v2.0.0-edge.zip`**) are universal **Chromium MV3** builds — both can be installed directly via **Load unpacked** in **Google Chrome, Microsoft Edge, Brave, Opera, and Vivaldi**. Use **`TransChat-v2.0.0-firefox.zip`** for Firefox.
+
 <details>
-<summary><strong>Manual Installation for Chrome, Brave, Vivaldi &amp; Opera (.zip)</strong></summary>
+<summary><strong>Manual Installation for Chrome, Edge, Brave, Opera &amp; Vivaldi (.zip)</strong></summary>
 
 <br />
 
-1. Download the latest **`TransChat`** `.zip` archive from [**GitHub Releases**](https://github.com/Zealotch/TransChat/releases/latest).
+1. Download **`TransChat-v2.0.0-chrome.zip`** (or **`TransChat-v2.0.0-edge.zip`** — identical Chromium MV3 package) from [**GitHub Releases**](https://github.com/Zealotch/TransChat/releases/latest).
 2. Extract the `.zip` into a permanent folder (for example `Documents/TransChat`).
-3. Open `chrome://extensions/` and turn on **Developer mode** in the top-right corner.
+3. Open `chrome://extensions/` (or `edge://extensions/`, `brave://extensions/`, `opera://extensions/`, `vivaldi://extensions/`) and turn on **Developer mode**.
 4. Click **Load unpacked** and select the extracted folder.
 
 </details>
