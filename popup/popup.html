@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransChat</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sticky Header & Tab Bar -->
+    <div class="app-chrome">
+      <header class="app-header">
+        <div class="brand">
+          <img src="../icons/icon128.png" alt="TransChat" class="brand-logo" width="30" height="30" />
+          <div class="brand-text">
+            <div class="brand-title">TransChat</div>
+            <div class="brand-subtitle" data-i18n="popSubtitle">YouTube Translator &amp; OCR</div>
+          </div>
+        </div>
+        <button type="button" class="power-pill" id="engineHealthPill" data-state="active" aria-pressed="true" data-i18n-title="popPowerToggleTip" title="Toggle TransChat active/paused">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v10"/>
+            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+          </svg>
+          <span class="power-dot" aria-hidden="true"></span>
+          <span id="engineHealthText" data-i18n="popPowerActive">Active</span>
+        </button>
+      </header>
+
+      <nav class="tab-nav" role="tablist" aria-label="TransChat sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tabGeneral" data-tab="tabGeneral">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span data-i18n="popTabChat">Chat</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tabFeed" data-tab="tabFeed">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polygon points="10 9 15 12 10 15 10 9"/>
+          </svg>
+          <span data-i18n="popTabFeed">Feed</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tabFeatures" data-tab="tabFeatures">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span data-i18n="popTabTools">Tools</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tabSettings" data-tab="tabSettings">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span data-i18n="popTabSettings">Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Scrollable Tab Body -->
+    <div class="tab-scroll-area">
+      <!-- TAB 1: CHAT & COMMENTS -->
+      <main id="tabGeneral" class="tab-pane active" role="tabpanel">
+        <section class="card">
+          <div class="lang-grid">
+            <div class="field-group">
+              <label for="sourceLang" class="field-label" data-i18n="popSource">Source</label>
+              <select id="sourceLang" class="tc-select"></select>
+            </div>
+            <button type="button" id="btnSwapLang" class="btn-swap" data-i18n-title="popSwapTip" title="Swap Source & Target" disabled>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3L4 7l4 4"/>
+                <path d="M4 7h16"/>
+                <path d="M16 21l4-4-4-4"/>
+                <path d="M20 17H4"/>
+              </svg>
+            </button>
+            <div class="field-group">
+              <label for="targetLang" class="field-label" data-i18n="popTarget">Target</label>
+              <select id="targetLang" class="tc-select"></select>
+            </div>
+          </div>
+
+          <div class="streamer-bar" id="streamerBar">
+            <div class="streamer-info">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49"/>
+                <path d="M7.76 16.24a6 6 0 0 1 0-8.49"/>
+              </svg>
+              <span id="currentStreamerName" class="streamer-name" data-i18n="popNoStream">No active stream</span>
+            </div>
+            <button type="button" id="btnSaveStreamerProfile" class="btn btn-primary btn-sm" data-i18n="popSaveProfile" disabled>Save Profile</button>
+          </div>
+        </section>
+
+        <input type="checkbox" id="enableQuickMacros" style="display:none;">
+
+        <section class="card">
+          <div class="section-eyebrow" data-i18n="popSecChatComments">Live Chat &amp; Comments</div>
+          <div class="setting-list">
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popLiveChatTitle">Live Chat Translation</div>
+                <div class="setting-desc" data-i18n="popLiveChatDesc">Translate YouTube live stream messages</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableLiveChat">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="collapse-group" id="liveChatChildren">
+              <div class="collapse-inner">
+                <div class="child-stack">
+                  <div class="setting-row is-stacked">
+                    <div class="setting-title">
+                      <span data-i18n="popReplyLang">Reply Language</span>
+                      <kbd class="kbd-badge">Alt+Enter</kbd>
+                    </div>
+                    <select id="reverseTargetLangSelect" class="tc-select"></select>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <div class="setting-title" data-i18n="popAutoPauseTitle">Auto-Pause Scroll</div>
+                      <div class="setting-desc" data-i18n="popAutoPauseDesc">Pause stream chat while hovering</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="enableAutoPauseScroll">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <div class="setting-title" data-i18n="popMentionTitle">Highlight Mentions</div>
+                      <div class="setting-desc" data-i18n="popMentionDesc">Emphasize messages calling your name</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="enableMentionHighlight">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="collapse-group is-collapsed" id="mentionKeywordsWrapper">
+                    <div class="collapse-inner">
+                      <div class="setting-row is-stacked" style="padding-top: 2px;">
+                        <label for="mentionKeywords" class="field-label" data-i18n="popMentionLabel">Mention Keywords (comma separated)</label>
+                        <input type="text" id="mentionKeywords" class="tc-input is-compact" data-i18n-placeholder="popMentionPh" placeholder="e.g. your_name, nickname">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <div class="setting-title" data-i18n="popBotFilterTitle">Bot Command Filter</div>
+                      <div class="setting-desc" data-i18n="popBotFilterDesc">Ignore !cmd, /cmd, Nightbot &amp; StreamElements</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="enableBotFilter">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <div class="setting-title" data-i18n="popVipTitle">VIP &amp; Mod Highlighting</div>
+                      <div class="setting-desc" data-i18n="popVipDesc">Distinct styling for Streamer, Mod &amp; SuperChat</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="enableVipHighlight">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row-divider"></div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popCommentsTitle">Comments Translation</div>
+                <div class="setting-desc" data-i18n="popCommentsDesc">Translate YouTube video comment threads</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableComments">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="collapse-group" id="autoCommentsWrapper">
+              <div class="collapse-inner">
+                <div class="child-stack">
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <div class="setting-title" data-i18n="popAutoCommentsTitle">Auto-Translate on Scroll</div>
+                      <div class="setting-desc" data-i18n="popAutoCommentsDesc">Translate visible comments automatically</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="autoTranslateComments">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-eyebrow" data-i18n="popSecDisplay">Display</div>
+          <div class="setting-list">
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popBilingualTitle">Bilingual Display</div>
+                <div class="setting-desc" data-i18n="popBilingualDesc">Keep original text alongside translation</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="bilingualDisplay">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 2: FEED & THUMBNAIL OCR -->
+      <main id="tabFeed" class="tab-pane" role="tabpanel">
+        <section class="card">
+          <div class="section-eyebrow" data-i18n="popSecFeed">Feed Translator</div>
+          <div class="setting-list">
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popFeedMasterTitle">Enable Feed Module</div>
+                <div class="setting-desc" data-i18n="popFeedMasterDesc">Master switch for feed, watch, Shorts &amp; thumbnail OCR</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableFeedModule">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div id="feedModuleChildren" class="setting-list">
+            <div class="row-divider"></div>
+
+            <div class="setting-row is-stacked">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popScriptFilterTitle">Script Filter</div>
+                <div class="setting-desc" data-i18n="popScriptFilterDesc">Skip Latin titles to save requests</div>
+              </div>
+              <div class="segmented-control" data-seg-for="feedScriptFilter" role="group" aria-label="Script Filter">
+                <button type="button" class="seg-btn active" data-value="non-latin" aria-pressed="true" data-i18n="popScriptNonLatin">Non-Latin Only</button>
+                <button type="button" class="seg-btn" data-value="all-foreign" aria-pressed="false" data-i18n="popScriptAllForeign">All Foreign</button>
+              </div>
+              <select id="feedScriptFilter" class="hidden-select">
+                <option value="non-latin">Non-Latin Only</option>
+                <option value="all-foreign">All Foreign</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popFeedTitlesTitle">Feed Titles</div>
+                <div class="setting-desc" data-i18n="popFeedTitlesDesc">Home, Sidebar &amp; Search video titles</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableFeedTitles">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="collapse-group" id="feedTitlesChildren">
+              <div class="collapse-inner">
+                <div class="child-stack">
+                  <div class="setting-row is-stacked">
+                    <div class="setting-title" data-i18n="popTitleMode">Title Mode</div>
+                    <div class="segmented-control" data-seg-for="feedDisplayMode" role="group" aria-label="Feed Display Mode">
+                      <button type="button" class="seg-btn active" data-value="bilingual" aria-pressed="true" data-i18n="popModeBilingual">Bilingual</button>
+                      <button type="button" class="seg-btn" data-value="replace" aria-pressed="false" data-i18n="popModeReplace">Replace</button>
+                    </div>
+                    <select id="feedDisplayMode" class="hidden-select">
+                      <option value="bilingual">Bilingual</option>
+                      <option value="replace">Replace</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popWatchTitle">Watch Main Title</div>
+                <div class="setting-desc" data-i18n="popWatchTitleDesc">Translate primary heading on watch page</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableWatchTitle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popDescBtnTitle">Description Button</div>
+                <div class="setting-desc" data-i18n="popDescBtnDesc">Manual translate button in video description</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableDescriptionButton">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popShortsTitle">Shorts Title</div>
+                <div class="setting-desc" data-i18n="popShortsDesc">Translate active Shorts headline</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableShortsTranslate">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="thumbOcrCard">
+          <div class="section-eyebrow" data-i18n="popSecThumbOcr">Thumbnail OCR</div>
+          <div class="setting-list">
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title" data-i18n="popThumbOcrTitle">Enable Thumbnail OCR</div>
+                <div class="setting-desc" data-i18n="popThumbOcrDesc">Hover with hotkey or right-click thumbnail</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="enableThumbnailOcr">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="collapse-group" id="thumbOcrChildren">
+              <div class="collapse-inner">
+                <div class="child-stack">
+                  <div class="setting-row is-stacked">
+                    <div class="setting-title" data-i18n="popHoverHotkey">Hover Hotkey</div>
+                    <div class="segmented-control" data-seg-for="ocrHotkey" role="group" aria-label="OCR Hotkey">
+                      <button type="button" class="seg-btn active" data-value="Alt" aria-pressed="true">Alt</button>
+                      <button type="button" class="seg-btn" data-value="Shift" aria-pressed="false">Shift</button>
+                      <button type="button" class="seg-btn" data-value="off" aria-pressed="false" data-i18n="popHotkeyOff">Off</button>
+                    </div>
+                    <select id="ocrHotkey" class="hidden-select">
+                      <option value="Alt">Alt + Hover</option>
+                      <option value="Shift">Shift + Hover</option>
+                      <option value="off">Context Menu Only</option>
+                    </select>
+                    <div class="alt-conflict-tip" id="ocrAltConflictTip" style="display: none;" data-i18n="popAltConflictTip">Tip: Shift avoids Windows menu focus &amp; Alt+X snip overlap.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="section-eyebrow" data-i18n="popSecExcluded">Excluded Channels</div>
+            <button type="button" id="btnQuickExcludeChannel" class="btn btn-sm" style="display: none;" data-i18n="popExcludeCurrent" disabled>Exclude Current</button>
+          </div>
+          <div class="inline-form">
+            <input type="text" id="excludedChannelInput" class="tc-input is-compact" data-i18n-placeholder="popExcludePh" placeholder="@handle or Channel Name">
+            <button type="button" id="btnAddExcludedChannel" class="btn btn-primary btn-icon" data-i18n-title="popExcludeAddTip" title="Add channel">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="chip-list" id="excludedChannelsList">
+            <div class="empty-state" data-i18n="popExcludeEmpty">No excluded channels</div>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 3: TOOLS (GLOSSARY, MACROS, HISTORY, STATS) -->
+      <main id="tabFeatures" class="tab-pane" role="tabpanel">
+        <div class="subtab-bar" role="tablist" aria-label="Tools sections">
+          <button type="button" class="feature-subtab-btn active" data-feature-pane="tabGlossary" aria-selected="true" data-i18n="popSubGlossary">Glossary</button>
+          <button type="button" class="feature-subtab-btn" data-feature-pane="tabMacros" aria-selected="false" data-i18n="popSubMacros">Macros</button>
+          <button type="button" class="feature-subtab-btn" data-feature-pane="tabHistory" aria-selected="false" data-i18n="popSubHistory">History</button>
+          <button type="button" class="feature-subtab-btn" data-feature-pane="tabStats" aria-selected="false" data-i18n="popSubStats">Stats</button>
+        </div>
+
+        <!-- Sub-tab: Glossary -->
+        <div id="tabGlossary" class="feature-pane active">
+          <section class="card">
+            <div class="card-header">
+              <div class="section-eyebrow" data-i18n="popSecPacks">Glossary Packs</div>
+              <span class="glossary-count" id="packsActiveCount">1 active</span>
+            </div>
+            <div class="pack-chip-list" id="glossaryPacksList"></div>
+          </section>
+
+          <section class="card glossary-card-full">
+            <div class="card-header">
+              <div class="glossary-heading">
+                <div class="section-eyebrow" data-i18n="popSecGlossary">Custom Glossary</div>
+                <span class="glossary-count" id="glossaryCountBadge">0 terms</span>
+              </div>
+              <div class="action-pair">
+                <button type="button" id="btnExportGlossary" class="btn btn-sm" data-i18n="popExport" title="Export manual glossary JSON">Export</button>
+                <button type="button" id="btnImportGlossary" class="btn btn-sm" data-i18n="popImport" title="Import glossary JSON">Import</button>
+                <input type="file" id="glossaryFileInput" accept=".json" class="hidden-file-input">
+              </div>
+            </div>
+            <div class="setting-desc" data-i18n="popGlossaryDesc">Type either the original word or the mistranslated word (e.g. Narushio → Wuthering Waves).</div>
+            <div class="glossary-form-grid">
+              <input type="text" id="glossaryKey" class="tc-input is-compact" data-i18n-placeholder="popGlossaryKeyPh" placeholder="Term (e.g. Narushio)">
+              <input type="text" id="glossaryVal" class="tc-input is-compact" data-i18n-placeholder="popGlossaryValPh" placeholder="Meaning">
+              <button type="button" id="btnAddGlossary" class="btn btn-primary btn-icon" data-i18n-title="popGlossaryAddTip" title="Add glossary term">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="search-input-wrap glossary-search-wrap">
+              <svg class="search-icon-left" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="glossarySearchInput" class="tc-input is-compact has-clear" data-i18n-placeholder="popGlossarySearchPh" placeholder="Filter terms or meanings...">
+              <button type="button" id="btnClearGlossarySearch" class="btn-input-clear" data-i18n-title="popClearSearchTip" title="Clear search" aria-label="Clear search" style="display: none;">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <div class="glossary-filter-row">
+              <div class="filter-pills" id="glossarySourceFilter" role="group" aria-label="Glossary source filter">
+                <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true" data-i18n="popFilterAll">All</button>
+                <button type="button" class="filter-pill" data-filter="manual" aria-pressed="false" data-i18n="popFilterManual">Manual</button>
+                <button type="button" class="filter-pill" data-filter="auto" aria-pressed="false" data-i18n="popFilterAuto">Auto</button>
+              </div>
+              <button type="button" id="btnClearAutoGlossary" class="btn btn-danger-ghost" style="display: none;" data-i18n="popClearAuto" data-i18n-title="popClearAutoTip" title="Clear all auto-learned terms">Clear Auto</button>
+            </div>
+            <div class="glossary-flow-list" id="glossaryList">
+              <div class="empty-state" data-i18n="popGlossaryEmpty">No custom terms yet</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sub-tab: Macros -->
+        <div id="tabMacros" class="feature-pane">
+          <section class="card">
+            <div class="card-header">
+              <div class="section-eyebrow" data-i18n="popSecMacros">Quick Chat Macros</div>
+              <div class="action-pair">
+                <button type="button" id="btnExportMacros" class="btn btn-sm" data-i18n="popExport" title="Export macros JSON">Export</button>
+                <button type="button" id="btnImportMacros" class="btn btn-sm" data-i18n="popImport" title="Import macros JSON">Import</button>
+                <input type="file" id="macrosFileInput" accept=".json" class="hidden-file-input">
+              </div>
+            </div>
+            <div class="setting-desc" data-i18n="popMacrosDesc">1-click greetings and reactions in live chat.</div>
+            <div class="macro-form-grid">
+              <input type="text" id="macroLabel" class="tc-input is-compact" data-i18n-placeholder="popMacroLabelPh" placeholder="Label (e.g. Otsukare)">
+              <input type="text" id="macroText" class="tc-input is-compact" data-i18n-placeholder="popMacroTextPh" placeholder="Message text">
+              <div class="macro-row-full">
+                <input type="text" id="macroMeaning" class="tc-input is-compact" data-i18n-placeholder="popMacroMeaningPh" placeholder="Meaning (optional)">
+                <button type="button" id="btnAddMacro" class="btn btn-primary btn-icon" data-i18n-title="popMacroAddTip" title="Add macro">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="scroll-list" id="macrosList">
+              <div class="empty-state" data-i18n="popMacrosEmpty">No custom macros yet</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sub-tab: History -->
+        <div id="tabHistory" class="feature-pane">
+          <section class="card">
+            <div class="card-header">
+              <div class="section-eyebrow"><span data-i18n="popSecArchive">Stream Archive</span> (<span id="historyCountBadge">0</span>)</div>
+              <button type="button" id="btnClearHistory" class="btn btn-danger-ghost" data-i18n="popClear" title="Clear active archive">Clear</button>
+            </div>
+
+            <div class="history-subtabs" id="historySubtabs">
+              <button type="button" class="subtab-btn active" data-subtab="all" data-i18n="popHistAll">All Chats</button>
+              <button type="button" class="subtab-btn" data-subtab="superchats" data-i18n="popHistSC">SuperChats</button>
+              <button type="button" class="subtab-btn" data-subtab="bookmarks" data-i18n="popHistBookmarks">Bookmarks</button>
+            </div>
+
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="historySearchInput" class="tc-input is-compact" data-i18n-placeholder="popHistSearchPh" placeholder="Search chat, author, translation...">
+            </div>
+
+            <div class="scroll-list history-list" id="historyListContainer">
+              <div class="empty-state" data-i18n="popHistEmptyAll">No live stream data captured yet.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sub-tab: Stats -->
+        <div id="tabStats" class="feature-pane">
+          <section class="card">
+            <div class="card-header">
+              <div class="section-eyebrow" data-i18n="popSecStats">Translation Overview</div>
+              <button type="button" id="btnResetStats" class="btn btn-danger-ghost" data-i18n="popReset" title="Reset recorded statistics">Reset</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-value" id="statTotalTranslated">0</div>
+                <div class="stat-label" data-i18n="popStatTotal">Total Translated</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="statTodayCount">0</div>
+                <div class="stat-label" data-i18n="popStatToday">Today</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="statCacheSize">0</div>
+                <div class="stat-label" data-i18n="popStatCached">Cached Items</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="statGlossarySize">0</div>
+                <div class="stat-label" data-i18n="popStatGlossary">Glossary Terms</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-eyebrow" data-i18n="popSecTopLangs">Top Detected Languages</div>
+            <div class="stat-bar-list" id="statLangBreakdown">
+              <div class="empty-state" data-i18n="popNoLangData">No language data yet</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-eyebrow" data-i18n="popSecTopGlossary">Top Glossary Matches</div>
+            <div class="stat-bar-list" id="statGlossaryHits">
+              <div class="empty-state" data-i18n="popNoGlossaryHits">No glossary matches yet</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-eyebrow" data-i18n="popSecActivity">7-Day Activity</div>
+            <div class="stat-daily-chart" id="statDailyChart">
+              <div class="empty-state" data-i18n="popNoActivity">No activity data yet</div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- TAB 4: SETTINGS -->
+      <main id="tabSettings" class="tab-pane" role="tabpanel">
+        <!-- Gemini BYOK -->
+        <section class="card">
+          <div class="card-header">
+            <div class="section-eyebrow" data-i18n="popSecAi">AI Translation (BYOK)</div>
+            <span class="status-badge" id="geminiKeyStatusBadge" data-status="empty">No Key</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="geminiApiKeyInput" data-i18n="popGeminiKeyLabel">Gemini API Key</label>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="key-link" data-i18n="popGetFreeKey">Get Free Key</a>
+            </div>
+            <div class="input-with-action">
+              <input type="password" id="geminiApiKeyInput" class="tc-input is-compact" data-i18n-placeholder="popGeminiKeyPh" placeholder="Paste Gemini key (optional)" autocomplete="off" spellcheck="false">
+              <button type="button" id="btnToggleGeminiKey" class="btn btn-icon" data-i18n-title="popShowKeyTip" title="Show key" aria-label="Show or hide Gemini API key"></button>
+              <button type="button" id="btnTestGeminiKey" class="btn btn-sm" data-i18n="popTestKey" data-i18n-title="popTestKeyTip" title="Verify Gemini API key">Test</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popAiContextTitle">Context-Aware Chat</div>
+              <div class="setting-desc" data-i18n="popAiContextDesc">Use last 3 live messages for slang accuracy (Gemini)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="enableAiChatContext">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popSharedContextTitle">Shared Video Context</div>
+              <div class="setting-desc" data-i18n="popSharedContextDesc">Use active video title, channel &amp; OCR topic for Gemini Chat/Comments.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleSharedWatchContext">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popAutoLearnTitle">Auto-Learn Terms</div>
+              <div class="setting-desc" data-i18n="popAutoLearnDesc">Automatically remember game, character &amp; VTuber names from Gemini OCR and AI title upgrades</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="enableAutoLearnGlossary">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Video Snip OCR -->
+        <section class="card">
+          <div class="card-header">
+            <div class="section-eyebrow" data-i18n="popSecSnip">Video Snip OCR</div>
+            <span class="status-badge" id="ocrKeyStatusBadge">Shared Key</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="customOcrApiKey" data-i18n="popOcrKeyLabel">OCR.space API Key</label>
+              <a href="https://ocr.space/ocrapi/freekey" target="_blank" rel="noopener noreferrer" class="key-link" data-i18n="popGetFreeKey">Get Free Key</a>
+            </div>
+            <div class="input-with-action">
+              <input type="password" id="customOcrApiKey" class="tc-input is-compact" data-i18n-placeholder="popOcrKeyPh" placeholder="Optional custom OCR.space key" autocomplete="off" spellcheck="false">
+              <button type="button" id="btnToggleOcrKeyVisibility" class="btn btn-icon" data-i18n-title="popShowKeyTip" title="Show key" aria-label="Show or hide OCR API key"></button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popOcrPauseTitle">Auto-Pause on Snip</div>
+              <div class="setting-desc" data-i18n="popOcrPauseDesc">Pause video during snip, resume automatically</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="enableOcrAutoPause">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="shortcut-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popOcrShortcutTitle">Video OCR Snip Shortcut</div>
+              <div class="setting-desc" data-i18n="popOcrShortcutDesc">Click button to record a new shortcut</div>
+            </div>
+            <button type="button" class="shortcut-recorder" id="btnRecordOcrShortcut" title="Click to customize shortcut">Alt + X</button>
+          </div>
+        </section>
+
+        <!-- Appearance & Typography -->
+        <section class="card">
+          <div class="section-eyebrow" data-i18n="popSecAppearance">Appearance &amp; Typography</div>
+          <div class="field-group">
+            <label for="selectUiLanguage" class="field-label" data-i18n="popUiLangLabel">Interface Language</label>
+            <select id="selectUiLanguage" class="tc-select">
+              <option value="auto" data-i18n="popUiLangAuto">Auto</option>
+              <option value="en">English</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+          <div class="setting-row is-stacked" style="padding: 0; margin: 0;">
+            <span class="field-label" data-i18n="popContentElements">Content Elements</span>
+            <div class="segmented-control" id="contentModeSelector" role="group" aria-label="Content Elements">
+              <button type="button" class="seg-btn mode-btn active" data-mode="both" aria-pressed="true" data-i18n="popModeBoth">TL + Reading</button>
+              <button type="button" class="seg-btn mode-btn" data-mode="trans_only" aria-pressed="false" data-i18n="popModeTransOnly">TL Only</button>
+              <button type="button" class="seg-btn mode-btn" data-mode="romaji_only" aria-pressed="false" data-i18n="popModeRomajiOnly">Reading Only</button>
+            </div>
+          </div>
+          <div class="collapse-group" id="romajiModeWrapper">
+            <div class="collapse-inner">
+              <div class="setting-row is-stacked" style="padding: 0; margin: 0;">
+                <span class="field-label" data-i18n="popTranslitLabel">Transliteration / Reading</span>
+                <div class="segmented-control" id="romajiModeSelector" role="group" aria-label="Transliteration Mode">
+                  <button type="button" class="seg-btn" data-romaji-mode="off" aria-pressed="false" data-i18n="popRomajiOff">Off</button>
+                  <button type="button" class="seg-btn active" data-romaji-mode="ja" aria-pressed="true" data-i18n="popRomajiJa">JP Only</button>
+                  <button type="button" class="seg-btn" data-romaji-mode="all" aria-pressed="false" data-i18n="popRomajiAll">All</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="appearance-row">
+            <div class="field-group">
+              <span class="field-label" data-i18n="popAccentColor">Accent Color</span>
+              <div class="color-palette" id="colorPalette">
+                <button type="button" class="color-dot active" data-color="#38bdf8" style="--c: #38bdf8;" title="Cyan Sky"></button>
+                <button type="button" class="color-dot" data-color="#34d399" style="--c: #34d399;" title="Emerald Mint"></button>
+                <button type="button" class="color-dot" data-color="#a78bfa" style="--c: #a78bfa;" title="Soft Violet"></button>
+                <button type="button" class="color-dot" data-color="#f472b6" style="--c: #f472b6;" title="Sakura Pink"></button>
+                <button type="button" class="color-dot" data-color="#fbbf24" style="--c: #fbbf24;" title="Warm Amber"></button>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">
+                <label for="fontSize" data-i18n="popFontSize">Font Size</label>
+                <span class="slider-value" id="fontSizeValue">13px</span>
+              </div>
+              <input type="range" id="fontSize" min="11" max="16" step="1" value="13" class="range-slider">
+            </div>
+          </div>
+
+          <div class="appearance-preview" id="appearancePreviewBox" data-mode="both">
+            <div class="preview-trans-section">
+              <div class="preview-header" id="previewHeader">Translated (EN)</div>
+              <div class="preview-text" id="previewSampleText">Hello everyone, welcome to the stream!</div>
+            </div>
+            <div class="preview-reading" id="previewReadingText">Minna-san, haishin e youkoso!</div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="popCompactChatTitle">Compact Chat Bubbles</div>
+              <div class="setting-desc" data-i18n="popCompactChatDesc">Borderless left-accent lines to fit more live chat messages</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chatCompactMode">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Cache & Backup -->
+        <section class="card">
+          <div class="section-eyebrow" data-i18n="popSecCache">Cache &amp; Backup</div>
+          <div class="cache-bar">
+            <span class="cache-stat"><strong id="statsCount">0</strong> <span data-i18n="popCacheLogged">translations logged</span></span>
+            <button type="button" id="btnClearCache" class="btn btn-sm" data-i18n="popClearCache">Clear Cache</button>
+          </div>
+          <div class="backup-grid">
+            <button type="button" id="btnExportFullBackup" class="btn" data-i18n="popExportBackup">Export Backup</button>
+            <button type="button" id="btnImportFullBackup" class="btn" data-i18n="popRestoreBackup">Restore Backup</button>
+            <input type="file" id="fullBackupFileInput" accept=".json" class="hidden-file-input">
+          </div>
+          <div class="card-header" style="padding-top: 2px;">
+            <button type="button" id="btnFactoryReset" class="btn btn-danger-ghost" data-i18n="popFactoryReset">Reset to Defaults</button>
+            <span class="setting-desc" data-i18n="popSafeJson">Safe JSON verified</span>
+          </div>
+        </section>
+
+        <footer class="settings-footer">
+          <span id="manifestVersionText">TransChat v2.0.0</span>
+          <span data-i18n="popLocalOnly">Local Storage Only</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Non-Intrusive Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="../lib/languages.js"></script>
+  <script src="../lib/glossary-presets.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

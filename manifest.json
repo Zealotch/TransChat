@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "TransChat - YouTube Live Chat, Comments & OCR Translator",
+  "version": "2.0.0",
+  "description": "Real-time bilingual translator for YouTube live chat, comments, and video OCR with custom glossary and optional BYOK Gemini AI.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://i.ytimg.com/*",
+    "https://translate.googleapis.com/*",
+    "https://clients1.google.com/*",
+    "https://clients5.google.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://api.ocr.space/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "exclude_matches": [
+        "*://*.youtube.com/live_chat*",
+        "*://*.youtube.com/live_chat_replay*"
+      ],
+      "js": ["lib/core.js", "lib/i18n.js", "content-context.js", "lib/selectors.js", "lib/ocr-engine.js", "lib/feed/helpers.js", "lib/feed/watch-title.js", "lib/feed/ocr.js", "content-feed.js", "content-comments.js"],
+      "css": ["styles/tokens.css", "styles/injected-feed.css", "styles/injected-comments.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/live_chat*",
+        "*://*.youtube.com/live_chat_replay*"
+      ],
+      "js": ["lib/core.js", "lib/i18n.js", "content-chat.js"],
+      "css": ["styles/tokens.css", "styles/injected-chat.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TransChat Settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

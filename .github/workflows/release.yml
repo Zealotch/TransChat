@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build dual-manifest packages
+        run: node scripts/build.js --target=all
+
+      - name: Run unit tests & integrity checks
+        run: node --test
+
+      - name: Package Edge & Firefox zip archives
+        run: |
+          (cd dist/edge && zip -r "../../TransChat-${GITHUB_REF_NAME}-edge.zip" .)
+          (cd dist/firefox && zip -r "../../TransChat-${GITHUB_REF_NAME}-firefox.zip" .)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            TransChat-${{ github.ref_name }}-edge.zip
+            TransChat-${{ github.ref_name }}-firefox.zip

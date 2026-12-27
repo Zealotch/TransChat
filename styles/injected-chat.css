@@ -1,0 +1,1788 @@
+/* styles/injected-chat.css - TransChat v2.3.2 Live Chat Overhaul, Adaptive SuperChat & Overlay Polish */
+
+:root {
+  --tc-accent: #38bdf8;
+  --tc-switch-thumb-active: #ffffff;
+  --transchat-accent: var(--tc-accent, #38bdf8);
+  --transchat-color: #f8fafc;
+  --transchat-font-size: 13px;
+  --tc-overlay-bg: #13161f;
+  --tc-overlay-border: rgba(255, 255, 255, 0.09);
+  --tc-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --tc-text-primary: #f1f5f9;
+  --tc-text-secondary: #94a3b8;
+  --tc-text-muted: #64748b;
+}
+
+/* ==========================================================================
+   In-Chat Quick Bar Component (Slim 4-Control Dark Toolbar)
+   ========================================================================== */
+.transchat-quickbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 32px;
+  padding: 0 8px;
+  background: rgba(14, 16, 21, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 100;
+  user-select: none;
+  box-sizing: border-box;
+  gap: 6px;
+}
+
+.transchat-quickbar-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.transchat-quick-btn {
+  height: 24px;
+  min-width: 26px;
+  padding: 0 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  outline: none;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.transchat-quick-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.transchat-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 45%, transparent);
+}
+
+.transchat-quick-btn.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 55%, transparent);
+}
+
+.transchat-quick-btn.off {
+  opacity: 0.6;
+}
+
+.transchat-quick-icon-btn {
+  width: 26px;
+  padding: 0;
+}
+
+.tc-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+.transchat-quick-power {
+  flex-shrink: 0 !important;
+  font-weight: 700;
+  padding: 0 8px;
+  letter-spacing: 0.2px;
+}
+
+/* Semantic green active dot — never overridden by --tc-accent */
+.transchat-quick-power.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #34d399;
+}
+
+.transchat-quick-power.active .tc-status-dot {
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+}
+
+.transchat-quick-power.off {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+.transchat-quick-swap {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 13%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 32%, transparent);
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-quick-swap:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 22%, transparent);
+  color: #f8fafc;
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 55%, transparent);
+}
+
+.transchat-quick-filter {
+  margin-left: auto;
+}
+
+.transchat-quick-tools {
+  margin-left: 0;
+}
+
+.sc-badge-count {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 18%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 6px;
+  height: 16px;
+  min-width: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Live Chat Translation Message Box & Modes
+   ========================================================================== */
+.transchat-live-box {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 3px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 2px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 60%, transparent);
+  font-family: inherit;
+  font-size: var(--transchat-font-size, 13px);
+  line-height: 1.48;
+  color: var(--transchat-color, #e4e4e7);
+  transition: background 0.16s ease, border-color 0.16s ease;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  animation: transchatFadeIn 0.2s ease-out;
+}
+
+/* Safe right padding inside Pinned Message banner so text never clips behind reaction button */
+yt-live-chat-banner-renderer .transchat-live-box {
+  width: 100%;
+  max-width: 100%;
+  padding-right: 44px;
+}
+
+/* Adaptive Contrast for SuperChat & Membership/Milestone Cards */
+yt-live-chat-paid-message-renderer .transchat-live-box,
+yt-live-chat-membership-item-renderer .transchat-live-box {
+  color: var(--yt-live-chat-paid-message-color, inherit);
+  background: rgba(0, 0, 0, 0.12);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-left: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+
+yt-live-chat-paid-message-renderer .transchat-live-text,
+yt-live-chat-membership-item-renderer .transchat-live-text {
+  color: currentColor;
+}
+
+yt-live-chat-paid-message-renderer .transchat-romaji,
+yt-live-chat-membership-item-renderer .transchat-romaji {
+  color: currentColor;
+  opacity: 0.78;
+}
+
+yt-live-chat-paid-message-renderer .transchat-lang-pill,
+yt-live-chat-paid-message-renderer .transchat-role-badge,
+yt-live-chat-membership-item-renderer .transchat-lang-pill,
+yt-live-chat-membership-item-renderer .transchat-role-badge {
+  color: currentColor;
+  background: rgba(0, 0, 0, 0.14);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.transchat-live-box:hover {
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.transchat-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-right: 5px;
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 15%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.transchat-live-text {
+  display: inline;
+  font-weight: 400;
+  color: #e4e4e7;
+}
+
+html:not([dark]) .transchat-live-box {
+  background: rgba(0, 0, 0, 0.035);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #18181b;
+}
+
+html:not([dark]) .transchat-live-box:hover {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+html:not([dark]) .transchat-live-text {
+  color: #18181b;
+}
+
+html:not([dark]) .transchat-lang-pill {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 70%, #0f172a);
+}
+
+html:not([dark]) .transchat-romaji {
+  color: #52525b;
+}
+
+.transchat-trans-section {
+  display: inline;
+}
+
+.transchat-romaji-section {
+  display: block;
+  margin-top: 3px;
+}
+
+/* 0ms instant display mode switches */
+[data-transchat-mode="trans_only"] .transchat-romaji-section {
+  display: none !important;
+}
+
+[data-transchat-mode="romaji_only"] .transchat-live-box.transchat-has-romaji .transchat-trans-section {
+  display: none !important;
+}
+
+[data-transchat-mode="romaji_only"] .transchat-live-box.transchat-has-romaji .btn-copy-trans {
+  display: none !important;
+}
+
+.transchat-romaji {
+  display: block;
+  font-size: 0.82em;
+  font-style: italic;
+  color: #94a3b8;
+  opacity: 0.78;
+  margin-top: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  user-select: none;
+}
+
+.transchat-romaji:hover {
+  opacity: 1;
+}
+
+/* Hover Action Buttons */
+.transchat-actions-group {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.transchat-live-box:hover .transchat-actions-group {
+  opacity: 0.95;
+}
+
+.transchat-action-btn {
+  background: rgba(19, 22, 31, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  outline: none;
+}
+
+.transchat-action-btn:hover {
+  color: #0e1015;
+  background: var(--tc-accent, #38bdf8);
+  border-color: var(--tc-accent, #38bdf8);
+  font-weight: 700;
+}
+
+/* VIP Role Badges (OWNER & MOD only — Member uses left accent line only) */
+.transchat-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-right: 5px;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.transchat-role-badge svg {
+  flex-shrink: 0;
+}
+
+.badge-owner {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.badge-mod {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.42);
+}
+
+.transchat-live-box.box-owner {
+  border-left-color: #fbbf24 !important;
+}
+
+.transchat-live-box.box-mod {
+  border-left-color: #60a5fa !important;
+}
+
+.transchat-live-box.box-member {
+  border-left-color: #34d399 !important;
+}
+
+/* Feature 1: Safe Replace Mode + Click-to-Peek Original */
+body.transchat-hide-original yt-live-chat-text-message-renderer.tc-has-translation:not(.tc-peek-original) #message {
+  display: none !important;
+}
+
+body.transchat-hide-original yt-live-chat-text-message-renderer.tc-has-translation .transchat-live-box {
+  cursor: pointer;
+}
+
+body.transchat-hide-original yt-live-chat-text-message-renderer.tc-peek-original .transchat-live-box {
+  border-left-color: var(--tc-accent, #38bdf8);
+}
+
+/* Feature 2: Instant Hide Emoji-Only Spam (Regular messages only; SuperChat/Owner/Mod exempt) */
+[data-tc-hide-emoji="true"] yt-live-chat-text-message-renderer[data-transchat-emoji-only="true"] {
+  display: none !important;
+}
+
+/* Feature 3: Compact / Borderless Bubble Mode */
+[data-tc-compact="true"] yt-live-chat-text-message-renderer .transchat-live-box {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-left: 2px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, transparent);
+  padding: 1px 0 1px 8px;
+  margin: 2px 0 1px;
+}
+
+[data-tc-compact="true"] yt-live-chat-text-message-renderer .transchat-live-box:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-tc-compact="true"] yt-live-chat-text-message-renderer .transchat-lang-pill {
+  display: none;
+}
+
+[data-tc-compact="true"] yt-live-chat-text-message-renderer .transchat-romaji-section {
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   Custom Slim Scrollbar (5px, zero Windows arrows) for All Live Chat Overlays
+   Chromium/Edge: reset YouTube's inherited html scrollbar-color to auto inside
+   @supports not (-moz-appearance: none) so ::-webkit-scrollbar hides ▲/▼ buttons.
+   Firefox: thin styled scrollbar inside @supports (-moz-appearance: none).
+   ========================================================================== */
+@supports not (-moz-appearance: none) {
+  .transchat-picker-list,
+  .sc-drawer-body,
+  .transchat-macro-grid {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+  }
+}
+
+@supports (-moz-appearance: none) {
+  .transchat-picker-list,
+  .sc-drawer-body,
+  .transchat-macro-grid {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+  }
+
+  .transchat-filterbar,
+  .filterbar-pills {
+    scrollbar-width: none;
+  }
+}
+
+.transchat-picker-list::-webkit-scrollbar,
+.sc-drawer-body::-webkit-scrollbar,
+.transchat-macro-grid::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.transchat-picker-list::-webkit-scrollbar-button,
+.sc-drawer-body::-webkit-scrollbar-button,
+.transchat-macro-grid::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.transchat-picker-list::-webkit-scrollbar-track,
+.sc-drawer-body::-webkit-scrollbar-track,
+.transchat-macro-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transchat-picker-list::-webkit-scrollbar-thumb,
+.sc-drawer-body::-webkit-scrollbar-thumb,
+.transchat-macro-grid::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+.transchat-picker-list::-webkit-scrollbar-thumb:hover,
+.sc-drawer-body::-webkit-scrollbar-thumb:hover,
+.transchat-macro-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* ==========================================================================
+   Tools Popover Menu (SuperChats, Stream Pins, Bilingual & Compact Switches)
+   ========================================================================== */
+.transchat-tools-popover {
+  position: fixed;
+  z-index: 2147483640;
+  width: 204px;
+  padding: 6px;
+  background: var(--tc-overlay-bg);
+  border: 1px solid var(--tc-overlay-border);
+  border-radius: 12px;
+  box-shadow: var(--tc-overlay-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--tc-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  animation: transchatPickerPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transchat-tools-popover .transchat-quick-btn {
+  width: 100%;
+  height: 30px;
+  justify-content: flex-start;
+  padding: 0 9px;
+  gap: 8px;
+  border-radius: 7px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--tc-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.transchat-tools-popover .transchat-quick-btn svg {
+  color: var(--tc-text-secondary);
+}
+
+.transchat-tools-popover .transchat-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.transchat-tools-popover .transchat-quick-btn:hover svg {
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-tools-popover .transchat-quick-sc.has-items svg,
+.transchat-tools-popover .transchat-quick-sc.has-items:hover svg {
+  color: #fbbf24;
+}
+
+.transchat-tools-popover .transchat-quick-members.has-items svg,
+.transchat-tools-popover .transchat-quick-members.has-items:hover svg {
+  color: #4ade80;
+}
+
+.transchat-tools-popover .sc-badge-count {
+  margin-left: auto;
+}
+
+.transchat-tools-popover .sc-badge-count.badge-sc,
+.transchat-tools-popover .sc-badge-count.badge-member {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--tc-text-muted);
+}
+
+.transchat-tools-popover .sc-badge-count.badge-sc.has-items {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+}
+
+.transchat-tools-popover .sc-badge-count.badge-member.has-items {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+}
+
+.tc-tools-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 3px 4px;
+}
+
+.tc-tools-switch-row {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tc-text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+  box-sizing: border-box;
+}
+
+.tc-tools-switch-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tc-tools-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tc-tools-row-left svg {
+  color: var(--tc-text-secondary);
+  flex-shrink: 0;
+}
+
+.tc-tools-switch-row[aria-pressed="true"] .tc-tools-row-left svg {
+  color: var(--tc-accent, #38bdf8);
+}
+
+.tc-mini-switch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.tc-mini-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.15s ease;
+}
+
+.tc-tools-switch-row[aria-pressed="true"] .tc-mini-switch {
+  background: var(--tc-accent, #38bdf8);
+}
+
+.tc-tools-switch-row[aria-pressed="true"] .tc-mini-thumb {
+  transform: translateX(12px);
+  background: var(--tc-switch-thumb-active, #ffffff);
+}
+
+/* ==========================================================================
+   Language Filter Bar (Compact Dark 1-Line Bar + No Emoji Chip)
+   ========================================================================== */
+.transchat-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  margin-bottom: 2px;
+  background: #0e1015;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  overflow-x: auto;
+  animation: transchatFadeIn 0.18s ease-out;
+}
+
+.transchat-filterbar::-webkit-scrollbar {
+  display: none;
+}
+
+.filterbar-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tc-text-muted);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filterbar-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.filterbar-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.transchat-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.transchat-filter-pill:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 38%, transparent);
+  color: #f8fafc;
+}
+
+.transchat-filter-pill.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 18%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 50%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-weight: 700;
+}
+
+.filterbar-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.transchat-filterbar-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--tc-text-muted);
+  cursor: pointer;
+  padding: 3px;
+  margin-left: auto;
+  border-radius: 5px;
+  line-height: 1;
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.transchat-filterbar-close-btn:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Input Area Buttons (Reverse TL & Macro Button)
+   ========================================================================== */
+.transchat-reverse-tl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  margin-right: 8px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+  align-self: center;
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.transchat-reverse-tl-btn:hover,
+.transchat-reverse-tl-btn.tc-active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 50%, transparent);
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-btn-dir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.transchat-reverse-tl-btn:hover .transchat-btn-dir,
+.transchat-reverse-tl-btn.tc-active .transchat-btn-dir {
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-btn-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.transchat-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 1px;
+  border-radius: 4px;
+  opacity: 0.8;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.transchat-btn-arrow:hover,
+.transchat-reverse-tl-btn.tc-active .transchat-btn-arrow {
+  opacity: 1;
+}
+
+.transchat-macro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--tc-text-secondary);
+  cursor: pointer;
+  margin-right: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+  outline: none;
+  align-self: center;
+}
+
+.transchat-macro-btn:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 18%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 50%, transparent);
+  color: var(--tc-accent, #38bdf8);
+}
+
+/* ==========================================================================
+   Floating Quick Language Picker Overlay (Unified Modern Dark)
+   ========================================================================== */
+.transchat-quick-lang-picker {
+  position: fixed;
+  z-index: 2147483642;
+  width: 268px;
+  max-width: calc(100vw - 16px);
+  background: var(--tc-overlay-bg);
+  border: 1px solid var(--tc-overlay-border);
+  border-radius: 12px;
+  box-shadow: var(--tc-overlay-shadow);
+  padding: 10px 10px 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--tc-text-primary);
+  animation: transchatPickerPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.transchat-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 8px;
+}
+
+.transchat-picker-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tc-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.transchat-picker-close-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--tc-text-secondary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.transchat-picker-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tc-text-primary);
+}
+
+.transchat-picker-search {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.tc-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tc-text-muted);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.transchat-picker-input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px 0 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1c202b;
+  color: var(--tc-text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.transchat-picker-input::placeholder {
+  color: var(--tc-text-muted);
+}
+
+.transchat-picker-input:focus {
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 60%, transparent);
+  background: #212633;
+}
+
+.transchat-picker-list {
+  max-height: 224px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px 14px 4px;
+  scroll-padding-bottom: 14px;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+}
+
+.transchat-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+}
+
+.transchat-picker-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.transchat-picker-item.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 30%, transparent);
+  font-weight: 600;
+}
+
+.picker-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-right {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.picker-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--tc-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.transchat-picker-item.active .picker-code {
+  color: var(--tc-accent, #38bdf8);
+  opacity: 0.9;
+}
+
+.picker-check {
+  display: inline-flex;
+  align-items: center;
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-picker-empty {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--tc-text-secondary);
+}
+
+/* ==========================================================================
+   Unified Drawers: SuperChats & Members + Stream Pins
+   ========================================================================== */
+.transchat-sc-drawer {
+  position: fixed;
+  top: 40px;
+  right: 8px;
+  width: 324px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 56px);
+  background: var(--tc-overlay-bg);
+  border: 1px solid var(--tc-overlay-border);
+  border-radius: 12px;
+  box-shadow: var(--tc-overlay-shadow);
+  z-index: 2147483641;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--tc-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: transchatPickerPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.sc-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.sc-drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tc-text-primary);
+  min-width: 0;
+}
+
+.sc-drawer-title-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--tc-accent, #38bdf8);
+  flex-shrink: 0;
+}
+
+.sc-drawer-title-icon.is-sc {
+  color: #fbbf24;
+}
+
+.sc-drawer-title-icon.is-member {
+  color: #4ade80;
+}
+
+.sc-drawer-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-badge-total {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  border: 1px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 30%, transparent);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.sc-badge-total.is-sc {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+.sc-badge-total.is-member {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+.sc-drawer-close {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--tc-text-secondary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.sc-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tc-text-primary);
+}
+
+/* Sub-filter pills inside SuperChats & Members drawer */
+.sc-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.015);
+  flex-shrink: 0;
+}
+
+.sc-filter-pill {
+  flex: 1;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tc-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.sc-filter-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tc-text-primary);
+}
+
+.sc-filter-pill.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 32%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-weight: 600;
+}
+
+.sc-filter-pill.tab-sc.active {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.sc-filter-pill.tab-member.active {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.34);
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.sc-tab-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.sc-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--tc-text-primary);
+}
+
+/* Centered Empty State with Crisp Contrast */
+.sc-empty-state {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  color: var(--tc-text-secondary);
+}
+
+.sc-empty-state .empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tc-text-secondary);
+  opacity: 0.45;
+}
+
+.sc-empty-state p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.sc-empty-state .empty-sub {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--tc-text-secondary);
+  max-width: 240px;
+}
+
+.tc-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--tc-text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Slim Card Layout (~5 cards per viewport) */
+.sc-card-item {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sc-card-item:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.sc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sc-user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sc-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sc-avatar-placeholder {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tc-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sc-author {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--tc-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-time {
+  font-size: 10.5px;
+  color: var(--tc-text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sc-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Semantic Role Badges in SuperChat Drawer */
+.sc-amount-badge {
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  color: #fbbf24;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-member-badge {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sc-text-orig {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--tc-text-secondary);
+  word-break: break-word;
+}
+
+.sc-text-tl {
+  font-size: 12.5px;
+  line-height: 1.42;
+  font-weight: 500;
+  color: #f8fafc;
+  padding-left: 8px;
+  border-left: 2px solid var(--tc-accent, #38bdf8);
+  word-break: break-word;
+}
+
+.sc-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  color: var(--tc-text-secondary);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+
+.sc-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--tc-text-primary);
+}
+
+.sc-copy-btn.is-copied {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+}
+
+/* Stream Pins Drawer Controls */
+.pin-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.pin-btn-add-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 34%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.pin-btn-add-now:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 25%, transparent);
+  border-color: var(--tc-accent, #38bdf8);
+}
+
+.pin-scope-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 2px;
+}
+
+.pin-scope-btn {
+  flex: 1;
+  height: 24px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--tc-text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.pin-scope-btn:hover {
+  color: var(--tc-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pin-scope-btn.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 32%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-weight: 600;
+}
+
+.pin-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pin-seek-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 36%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.pin-seek-pill:hover {
+  background: var(--tc-accent, #38bdf8);
+  color: #0e1015;
+}
+
+.pin-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pin-delete-btn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--tc-text-muted);
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.14s ease, color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.pin-delete-btn:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+/* Smart Danger Footer (hidden when empty) */
+.sc-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.015);
+  flex-shrink: 0;
+}
+
+.sc-btn-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #f87171;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.sc-btn-clear:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+}
+
+/* ==========================================================================
+   Macro Palette Modal (Aligned to Unified Dark Overlay)
+   ========================================================================== */
+.transchat-macro-palette {
+  position: fixed;
+  z-index: 2147483641;
+  width: 316px;
+  max-width: calc(100vw - 16px);
+  background: var(--tc-overlay-bg);
+  border: 1px solid var(--tc-overlay-border);
+  border-radius: 12px;
+  box-shadow: var(--tc-overlay-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--tc-text-primary);
+  padding: 10px;
+  animation: transchatPickerPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.transchat-macro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 8px;
+}
+
+.transchat-macro-header-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tc-text-primary);
+}
+
+.macro-badge-count {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.transchat-macro-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.transchat-macro-add-btn {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc-accent, #38bdf8) 35%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.transchat-macro-add-btn:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 26%, transparent);
+}
+
+.transchat-macro-close-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--tc-text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.transchat-macro-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tc-text-primary);
+}
+
+.transchat-macro-search {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.transchat-macro-search-input {
+  width: 100%;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 10px 0 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1c202b;
+  color: var(--tc-text-primary);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.transchat-macro-search-input:focus {
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 60%, transparent);
+}
+
+.transchat-macro-grid {
+  max-height: 210px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.transchat-macro-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  user-select: none;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.transchat-macro-chip:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 38%, transparent);
+}
+
+.macro-chip-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tc-accent, #38bdf8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.macro-chip-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tc-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.macro-chip-sub {
+  font-size: 10px;
+  color: var(--tc-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.transchat-macro-empty {
+  grid-column: span 2;
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--tc-text-secondary);
+}
+
+/* Keyframes */
+@keyframes transchatFadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes transchatPickerPop {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Light Theme Adaptation for Toolbar & Bubbles */
+html[dark="false"] .transchat-quickbar,
+[light] .transchat-quickbar {
+  background: rgba(241, 245, 249, 0.95);
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+html[dark="false"] .transchat-quick-btn,
+[light] .transchat-quick-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #334155;
+}
+
+html[dark="false"] .transchat-live-box,
+[light] .transchat-live-box {
+  background: rgba(241, 245, 249, 0.92);
+  color: #0f172a;
+  border-left-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+}
+
+html[dark="false"] .transchat-live-text,
+[light] .transchat-live-text {
+  color: #1e293b;
+}
+
+html[dark="false"] .transchat-romaji,
+[light] .transchat-romaji {
+  color: #64748b;
+}

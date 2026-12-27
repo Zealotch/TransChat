@@ -1,0 +1,16 @@
+/* styles/tokens.css - TransChat Unified Design System Tokens */
+:root {
+  --tc-bg-glass: rgba(18, 18, 22, 0.94);
+  --tc-bg-glass-soft: rgba(18, 18, 22, 0.86);
+  --tc-bg-surface: rgba(255, 255, 255, 0.05);
+  --tc-bg-surface-hover: rgba(255, 255, 255, 0.1);
+  --tc-border: rgba(255, 255, 255, 0.11);
+  --tc-border-accent: rgba(56, 189, 248, 0.32);
+  --tc-text-primary: #f8fafc;
+  --tc-text-secondary: #a1a1aa;
+  --tc-text-muted: #71717a;
+  --tc-accent: #7dd3fc;
+  --tc-accent-bg: rgba(56, 189, 248, 0.14);
+  --tc-success: #34d399;
+  --tc-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}

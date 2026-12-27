@@ -1,0 +1,1620 @@
+/* styles/injected-comments.css - Modern styling for YouTube Video Comments & Interactive Reverse Translator */
+
+.transchat-comment-box {
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 2px solid var(--tc-accent, #38bdf8);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: var(--transchat-font-size, 13px);
+  line-height: 1.55;
+  color: #e4e4e7;
+  animation: transchatFadeIn 0.2s ease-out;
+  word-break: break-word;
+}
+
+.transchat-comment-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.transchat-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+}
+
+.transchat-comment-text {
+  display: block;
+  font-weight: 400;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+}
+
+.transchat-comment-romaji {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85em;
+  font-style: italic;
+  color: #a1a1aa;
+}
+
+html.transchat-comments-hide-orig .transchat-comment-translated #content-text {
+  display: none !important;
+}
+
+html:not([dark]) .transchat-comment-box {
+  background: rgba(0, 0, 0, 0.035);
+  border-color: rgba(0, 0, 0, 0.08);
+  border-left-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+  color: #18181b;
+}
+
+html:not([dark]) .transchat-comment-text {
+  color: #18181b;
+}
+
+html:not([dark]) .transchat-lang-pill {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 70%, #0f172a);
+}
+
+html:not([dark]) .transchat-comment-romaji {
+  color: #52525b;
+}
+
+[data-transchat-mode="trans_only"] .transchat-comment-romaji {
+  display: none !important;
+}
+
+[data-transchat-mode="romaji_only"] .transchat-comment-box.transchat-has-romaji .transchat-comment-trans-section {
+  display: none !important;
+}
+
+/* Ghost Translate Action Button for Comments */
+.transchat-btn-translate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  margin: 0 0 0 4px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.transchat-btn-translate svg {
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+.transchat-btn-translate:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+.transchat-btn-translate.is-active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-btn-translate.is-active:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 22%, transparent);
+}
+
+.transchat-btn-translate:active {
+  transform: scale(0.97);
+}
+
+.transchat-btn-translate.loading {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+html:not([dark]) .transchat-btn-translate {
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+html:not([dark]) .transchat-btn-translate svg {
+  color: currentColor;
+}
+
+html:not([dark]) .transchat-btn-translate:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+html:not([dark]) .transchat-btn-translate.is-active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 70%, #0f172a);
+}
+
+/* Reverse Comment Translator Trigger Button (Beside Cancel / Comment) */
+.transchat-reverse-comment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  margin-right: 8px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+  align-self: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.transchat-reverse-comment-btn:hover,
+.transchat-reverse-comment-btn.tc-active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  border-color: var(--tc-accent, #38bdf8);
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-reverse-comment-btn:focus-visible {
+  outline: 2px solid var(--tc-accent, #38bdf8);
+  outline-offset: 1px;
+}
+
+.tc-rev-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tc-rev-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.tc-rev-lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+}
+
+.transchat-btn-label {
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.transchat-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.75;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.transchat-reverse-comment-btn.tc-active .transchat-btn-arrow {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+html:not([dark]) .transchat-reverse-comment-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+html:not([dark]) .transchat-reverse-comment-btn:hover,
+html:not([dark]) .transchat-reverse-comment-btn.tc-active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 14%, transparent);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+}
+
+/* Floating Reply Language Picker Overlay (Unified v2.3 Dark Surface) */
+.transchat-quick-lang-picker {
+  position: fixed;
+  z-index: 2147483640;
+  width: 256px;
+  max-width: calc(100vw - 24px);
+  background: #13161f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+  animation: transchatPickerPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transchat-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.transchat-picker-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.2;
+}
+
+.transchat-picker-close-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.transchat-picker-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+.transchat-picker-search {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.transchat-picker-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.transchat-picker-input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px 0 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1c202b;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.transchat-picker-input::placeholder {
+  color: #64748b;
+}
+
+.transchat-picker-input:focus {
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 60%, transparent);
+}
+
+.transchat-picker-list {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px 12px 4px;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+}
+
+/* Cross-Browser Slim Scrollbar (Zero Windows Arrows) */
+.transchat-picker-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.transchat-picker-list::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.transchat-picker-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transchat-picker-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+@supports (-moz-appearance: none) {
+  .transchat-picker-list,
+  .snip-card-body,
+  .pip-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+  }
+}
+
+.transchat-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  user-select: none;
+}
+
+.transchat-picker-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+}
+
+.transchat-picker-item.active {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  border-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 30%, transparent);
+  font-weight: 500;
+}
+
+.picker-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-right {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.picker-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.03em;
+}
+
+.transchat-picker-item.active .picker-code {
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 85%, #f1f5f9);
+}
+
+.picker-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tc-accent, #38bdf8);
+}
+
+.transchat-picker-empty {
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Light Mode support */
+html[dark="false"] .transchat-comment-box,
+[light] .transchat-comment-box {
+  background: rgba(241, 245, 249, 0.85);
+  color: #0f172a;
+  border-left-color: var(--transchat-accent, #0284c7);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+html[dark="false"] .transchat-comment-text,
+[light] .transchat-comment-text {
+  color: #1e293b;
+}
+
+@keyframes transchatFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes transchatPickerPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 📌 Floating Bookmark Toast Notification */
+.transchat-toast-pin {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99999999;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(56, 189, 248, 0.25);
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  animation: transchatToastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.transchat-toast-pin.fade-out {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+}
+
+@keyframes transchatToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 📸 Video Snip OCR Screen Capture Overlay */
+.transchat-snip-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999998;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.snip-overlay-tip {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #f8fafc;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.snip-overlay-tip {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--tc-bg-glass, rgba(18, 18, 22, 0.94));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--tc-border, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  color: #f4f4f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+.snip-overlay-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.snip-overlay-label svg {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.snip-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.snip-kbd {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: inherit;
+  line-height: 1.2;
+}
+
+.snip-overlay-close-btn {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  border-radius: 6px;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.snip-overlay-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.snip-selection-box {
+  position: absolute;
+  border: 1.5px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* 📸 Video Snip OCR Translation Result Card */
+.transchat-snip-result-card {
+  width: 360px;
+  max-width: calc(100vw - 20px);
+  background: rgba(18, 18, 22, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f8fafc;
+  overflow: hidden;
+  animation: transchatPickerPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.snip-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: grab;
+  user-select: none;
+}
+
+.snip-card-header.dragging {
+  cursor: grabbing;
+}
+
+.snip-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+}
+
+.snip-card-title svg {
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.snip-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52525b;
+  flex-shrink: 0;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snip-live-dot.state-watching {
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+  animation: transchat-watch-pulse 1.8s ease-in-out infinite;
+}
+
+.snip-live-dot.state-scanning {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+.snip-live-dot.state-paused {
+  background: #fbbf24;
+}
+
+.snip-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.snip-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.snip-icon-btn:hover,
+.snip-icon-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.snip-lang-badge {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.3px;
+}
+
+.snip-card-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.snip-card-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.snip-card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.snip-card-body::-webkit-scrollbar,
+.pip-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.snip-card-body::-webkit-scrollbar-button,
+.pip-body::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.snip-card-body::-webkit-scrollbar-track,
+.pip-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.snip-card-body::-webkit-scrollbar-thumb,
+.pip-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.snip-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #71717a;
+  letter-spacing: 0.6px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.snip-card-original {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.snip-text-orig {
+  font-size: 12px;
+  color: #a1a1aa;
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.snip-card-romaji {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.snip-text-romaji {
+  font-size: calc(var(--ocr-font-size, 14px) - 1.5px);
+  font-style: italic;
+  color: #fcd34d;
+  opacity: 0.92;
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.snip-text-romaji.snip-text-romaji-empty {
+  color: #71717a;
+  opacity: 0.85;
+}
+
+.snip-text-tl {
+  font-size: var(--ocr-font-size, 14px);
+  font-weight: 400;
+  color: #f4f4f5;
+  margin: 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.snip-text-tl.snip-updated {
+  animation: transchatSnipFlash 0.38s ease-out;
+}
+
+@keyframes transchatSnipFlash {
+  0% { opacity: 0.45; color: #7dd3fc; }
+  100% { opacity: 1; color: #f8fafc; }
+}
+
+.transchat-snip-result-card.compact .snip-label,
+.transchat-snip-result-card.compact .snip-card-romaji,
+.transchat-snip-result-card.compact .snip-card-original,
+.transchat-snip-result-card.compact .snip-card-footer {
+  display: none !important;
+}
+
+.transchat-snip-result-card.compact .snip-card-body {
+  padding: 8px 12px;
+}
+
+.snip-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.snip-footer-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.snip-font-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  padding: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snip-font-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.snip-font-btn:active {
+  transform: scale(0.94);
+}
+
+.transchat-watch-frame {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999990;
+  border: 1.5px dashed rgba(56, 189, 248, 0.55);
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+}
+
+.transchat-watch-frame.scanning {
+  border-style: solid;
+  border-color: #38bdf8;
+  box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.18);
+}
+
+.snip-card-footer {
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.snip-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.snip-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  box-sizing: border-box;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snip-action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.snip-action-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+.snip-action-btn.snip-action-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  justify-content: center;
+}
+
+.snip-action-btn.snip-action-icon:active {
+  transform: scale(0.94);
+}
+
+.snip-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+  padding: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.snip-copy-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
+}
+
+.snip-copy-btn:active {
+  transform: scale(0.94);
+}
+
+.snip-copy-btn.copied {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #34d399;
+}
+
+/* ==========================================================================
+   🖼️ Floating PiP Translation Companion Subtitle Bar
+   ========================================================================== */
+.transchat-pip-companion {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 340px;
+  max-width: 90vw;
+  background: rgba(16, 16, 20, var(--pip-opacity, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 2147483647;
+  overflow: hidden;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  animation: transchatPipSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+}
+
+@keyframes transchatPipSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pip-drag-handle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--tc-border, rgba(255, 255, 255, 0.08));
+  cursor: grab;
+  user-select: none;
+}
+
+.pip-sub-line:not(.active-line) {
+  opacity: 0.55;
+  font-size: 11.5px;
+}
+
+.pip-drag-handle:active {
+  cursor: grabbing;
+}
+
+.pip-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e4e4e7;
+  letter-spacing: 0.2px;
+}
+
+.pip-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  animation: transchat-watch-pulse 1.8s ease-in-out infinite;
+}
+
+.pip-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.pip-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #a1a1aa;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pip-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+  color: #f8fafc;
+}
+
+.pip-close-btn:hover {
+  background: rgba(244, 63, 94, 0.4);
+  color: #f8fafc;
+}
+
+.pip-body {
+  padding: 10px 12px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.pip-sub-line {
+  font-size: var(--pip-font-size, 13px);
+  line-height: 1.48;
+  color: #e4e4e7;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  margin-bottom: 3px;
+}
+
+.pip-sub-line.active-line {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pip-sub-line.pip-role-owner { border-left-color: #fbbf24; }
+.pip-sub-line.pip-role-mod { border-left-color: #60a5fa; }
+.pip-sub-line.pip-role-member { border-left-color: #34d399; }
+.pip-sub-line.pip-role-superchat {
+  border-left-color: #f472b6;
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.pip-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  margin-right: 5px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pip-role-badge.role-owner { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.pip-role-badge.role-mod { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.pip-role-badge.role-member { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.pip-role-badge.role-superchat { background: rgba(236, 72, 153, 0.22); color: #f472b6; }
+
+.pip-author {
+  font-weight: 700;
+  color: #38bdf8;
+  margin-right: 5px;
+}
+
+.pip-text {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pip-romaji {
+  font-size: 11px;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 3px;
+}
+
+.transchat-pip-companion.minimized .pip-body {
+  display: none;
+}
+
+/* ==========================================================================
+   Unified Native YouTube Comments Header Chip (Beside Sort by)
+   ========================================================================== */
+.transchat-comments-header-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  height: 32px;
+  margin-left: 14px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  z-index: 100;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.transchat-comments-header-toggle:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.tc-chip-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.tc-chip-main:focus-visible {
+  outline: 2px solid var(--tc-accent, #38bdf8);
+  outline-offset: 1px;
+}
+
+.tc-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: color 0.16s ease;
+}
+
+.transchat-comments-header-toggle.is-active .tc-chip-icon {
+  color: var(--tc-accent, #38bdf8);
+}
+
+.tc-chip-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f1f5f9;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tc-chip-switch {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.34);
+  transition: background 0.16s ease;
+  flex-shrink: 0;
+}
+
+.tc-chip-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.16s ease;
+}
+
+.tc-chip-switch.on {
+  background: var(--tc-accent, #38bdf8);
+}
+
+.tc-chip-switch.on .tc-chip-thumb {
+  transform: translateX(12px);
+  background: var(--tc-switch-thumb-active, #ffffff);
+}
+
+.tc-chip-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.tc-chip-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.tc-chip-mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tc-chip-mode:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+.transchat-comments-header-toggle.is-active .tc-chip-mode.is-auto {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-weight: 600;
+}
+
+.transchat-comments-header-toggle.is-active .tc-chip-mode.is-auto:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 24%, transparent);
+}
+
+.transchat-comments-header-toggle:not(.is-active) .tc-chip-mode {
+  opacity: 0.45;
+}
+
+/* Light Mode Adaptation for Unified Chip */
+html:not([dark]) .transchat-comments-header-toggle {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.09);
+}
+
+html:not([dark]) .transchat-comments-header-toggle:hover {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+html:not([dark]) .tc-chip-label {
+  color: #0f0f0f;
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-active .tc-chip-icon {
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+}
+
+html:not([dark]) .tc-chip-divider {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+html:not([dark]) .tc-chip-mode {
+  color: #52525b;
+}
+
+html:not([dark]) .tc-chip-mode:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #0f0f0f;
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-active .tc-chip-mode.is-auto {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 15%, transparent);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 70%, #0f172a);
+}
+
+/* ==========================================================================
+   YouTube Shorts Comments Panel Sub-Header & Narrow-Panel Polish (v2.3.5)
+   ========================================================================== */
+.transchat-shorts-comments-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  background: transparent;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+html:not([dark]) .transchat-shorts-comments-bar {
+  border-bottom-color: var(--yt-spec-10-percent-layer, rgba(0, 0, 0, 0.1));
+}
+
+.transchat-comments-header-toggle.is-shorts-chip,
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip:hover,
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-icon {
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip.is-active .tc-chip-icon {
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip .tc-chip-icon {
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip.is-active .tc-chip-icon {
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip .tc-chip-label {
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-divider {
+  display: none;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-mode {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.08));
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+}
+
+.transchat-comments-header-toggle.is-shorts-chip .tc-chip-mode:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+.transchat-comments-header-toggle.is-shorts-chip.is-active .tc-chip-mode.is-auto {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 16%, transparent);
+  color: var(--tc-accent, #38bdf8);
+  font-weight: 500;
+}
+
+.transchat-comments-header-toggle.is-shorts-chip.is-active .tc-chip-mode.is-auto:hover {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 24%, transparent);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip .tc-chip-mode {
+  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.06));
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip .tc-chip-mode:hover {
+  background: rgba(0, 0, 0, 0.11);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+html:not([dark]) .transchat-comments-header-toggle.is-shorts-chip.is-active .tc-chip-mode.is-auto {
+  background: color-mix(in srgb, var(--tc-accent, #38bdf8) 15%, transparent);
+  color: color-mix(in srgb, var(--tc-accent, #38bdf8) 70%, #0f172a);
+}
+
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] .transchat-comment-box {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border-left: 2px solid var(--tc-accent, #38bdf8);
+  margin: 5px 0 4px;
+  padding: 6px 10px;
+}
+
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] .transchat-comment-text,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] .transchat-comment-romaji {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+html:not([dark]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] .transchat-comment-box {
+  border-left-color: color-mix(in srgb, var(--tc-accent, #38bdf8) 72%, #0f172a);
+}
+
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] ytd-comment-action-buttons-renderer #toolbar {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] .transchat-btn-translate {
+  height: 28px;
+  margin: 0 0 0 2px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.transchat-player-ocr-btn {
+  position: relative;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  color: #fff;
+  opacity: 0.9;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.transchat-yt-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(28, 28, 28, 0.92);
+  color: #fff;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 9999;
+}
+
+.transchat-player-ocr-btn:hover .transchat-yt-tooltip {
+  opacity: 1;
+}
+
+.transchat-yt-tooltip kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+}
+
+.transchat-player-ocr-btn:hover {
+  opacity: 1;
+  color: #38bdf8;
+}
+
+.transchat-player-ocr-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  pointer-events: none;
+}
+
+
+
+/* OCR Live Region Watch indicator */
+#transchatSnipWatchBtn.watching {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  animation: transchat-watch-pulse 1.8s ease-in-out infinite;
+}
+
+#transchatSnipWatchBtn.state-scanning {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.16);
+}
+
+#transchatSnipWatchBtn.state-paused,
+#transchatSnipWatchBtn.state-ratelimit {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.42);
+  background: rgba(251, 191, 36, 0.14);
+  animation: none;
+}
+
+@keyframes transchat-watch-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.25); }
+  50% { box-shadow: 0 0 0 4px rgba(56, 189, 248, 0); }
+}
