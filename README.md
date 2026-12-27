@@ -41,51 +41,47 @@ Built to stay fast, native, and private — **zero dependencies, zero tracking, 
 
 ## Showcase
 
-<p align="center">
-  <img src="docs/screenshots/Extensions_Overview.png" width="100%" alt="TransChat Popup UI and Controls" />
-  <br />
-  <sub><strong>Popup UI &amp; Controls</strong> — Clean tabbed interface for Live Chat, Feed, Glossary/Tools, and Settings with global accent sync.</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/Extensions_Overview.png" width="260" alt="TransChat Popup UI and Controls" />
+      <br />
+      <sub><strong>Popup UI &amp; Controls</strong><br />Clean tabbed interface with global accent sync.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/LiveChat_Preview.png" width="260" alt="YouTube Live Chat Translation and Overlays" />
+      <br />
+      <sub><strong>YouTube Live Chat</strong><br />Adaptive SuperChat contrast, Stream Pins &amp; Reply Picker.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/Short_Comment.png" width="260" alt="YouTube Shorts Comments Parity" />
+      <br />
+      <sub><strong>YouTube Shorts Comments</strong><br />Native header controls, Auto/Manual toggle &amp; lazy replies.</sub>
+    </td>
+  </tr>
+</table>
 
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/LiveChat_Preview.png" width="100%" alt="YouTube Live Chat Translation and Overlays" />
-  <br />
-  <sub><strong>YouTube Live Chat</strong> — Fast bilingual translation with adaptive SuperChat contrast, Stream Pins, and Reply Language Picker.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Feed_Preview.png" width="100%" alt="Home and Sidebar Feed Translation" />
-  <br />
-  <sub><strong>Feed Title Translation</strong> — Native-feeling bilingual or replace badges across Home, Sidebar, and Search with 1-click ✦ AI upgrade.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Deskripsi_VIdeo.png" width="100%" alt="On-Demand Video Description Translation" />
-  <br />
-  <sub><strong>On-Demand Description Translation</strong> — Auto-expands and translates full video descriptions with a compact icon-only toolbar.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Comment_Preview.png" width="100%" alt="Watch Page Comments Translation" />
-  <br />
-  <sub><strong>Watch Page Comments</strong> — Native inline translation and revamped Reply Language Picker matching YouTube's dark/light theme.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="docs/screenshots/Short_Comment.png" width="100%" alt="YouTube Shorts Comments Parity" />
-  <br />
-  <sub><strong>YouTube Shorts Comments</strong> — Full parity with flat native header controls, Auto/Manual mode toggle, and lazy reply translation.</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/Feed_Preview.png" width="420" alt="Home and Sidebar Feed Translation" />
+      <br />
+      <sub><strong>Feed Title Translation</strong> — Bilingual or replace badges with 1-click ✦ AI upgrade.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/Deskripsi_VIdeo.png" width="420" alt="On-Demand Video Description Translation" />
+      <br />
+      <sub><strong>On-Demand Description Translation</strong> — Auto-expand &amp; compact icon-only toolbar.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" colspan="2">
+      <img src="docs/screenshots/Comment_Preview.png" width="640" alt="Watch Page Comments Translation" />
+      <br />
+      <sub><strong>Watch Page Comments</strong> — Native inline translation and revamped Reply Language Picker.</sub>
+    </td>
+  </tr>
+</table>
 
 ## How to Install
 
